@@ -226,6 +226,7 @@ document.addEventListener('DOMContentLoaded', function() {
         font-size: 0.75rem;
         margin-bottom: 2px;
         box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+        
         border: none;
     }
 </style>
