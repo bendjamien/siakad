@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Agenda; // Tambahkan Model Agenda
 use App\Models\CalonSiswa;
 use App\Models\TahunPelajaran;
 use App\Models\JalurPendaftaran;
@@ -11,14 +12,62 @@ use Illuminate\Http\Request;
 use App\Models\BerandaPpdb;
 use App\Models\KeunggulanPpdb;
 use App\Models\KompetensiPpdb;
-use App\Models\ProfilSekolah;
 use App\Models\TingkatPendaftaran;
+use Carbon\Carbon;
 
 class LandingPpdbController extends Controller
 {
+    /**
+     * LOGIKA UTAMA: Cek apakah hari ini masuk jadwal PPDB?
+     * (Digunakan oleh tombol "Daftar Sekarang" di Navbar/Home)
+     */
+    public function cekStatusPpdb()
+    {
+        $sekarang = Carbon::now();
 
+        // Cari Agenda dengan kategori 'PPDB' yang SEDANG BERLANGSUNG hari ini
+        $agendaAktif = Agenda::where('kategori', 'PPDB') 
+                            ->whereDate('tanggal_mulai', '<=', $sekarang)
+                            ->whereDate('tanggal_selesai', '>=', $sekarang)
+                            ->first();
+
+        // Jika ditemukan agenda PPDB yang aktif
+        if ($agendaAktif) {
+            // BUKA: Arahkan ke halaman pendaftaran utama
+            return redirect()->route('ppdb.beranda');
+        } 
+        
+        // TUTUP: Arahkan ke halaman pengumuman tutup
+        return redirect()->route('ppdb.tutup');
+    }
+
+    /**
+     * Menampilkan Halaman Pengumuman (Jika Tutup)
+     */
+    public function halamanTutup()
+    {
+        // Cari Agenda PPDB yang AKAN DATANG (untuk memberi info ke user)
+        $agendaAkanDatang = Agenda::where('kategori', 'PPDB')
+                                  ->whereDate('tanggal_mulai', '>', Carbon::now())
+                                  ->orderBy('tanggal_mulai', 'asc')
+                                  ->first();
+        
+        return view('landing.ppdb.closed', compact('agendaAkanDatang'));
+    }
+
+    /**
+     * Halaman Utama Landing PPDB
+     */
     public function beranda()
     {
+        // Opsi Tambahan: Validasi lagi di sini agar user tidak bisa tembak URL langsung
+        // $sekarang = Carbon::now();
+        // $isBuka = Agenda::where('kategori', 'PPDB')
+        //                 ->whereDate('tanggal_mulai', '<=', $sekarang)
+        //                 ->whereDate('tanggal_selesai', '>=', $sekarang)
+        //                 ->exists();
+        // if (!$isBuka) return redirect()->route('ppdb.tutup');
+
         $beranda = BerandaPpdb::first();
         $keunggulanList = KeunggulanPpdb::all();
         $tahunAktif = TahunPelajaran::where('is_active', 1)->first();
@@ -33,32 +82,41 @@ class LandingPpdbController extends Controller
     }
 
     public function daftarCalonSiswa(Request $request)
-{
-    $tingkatAktif = TingkatPendaftaran::where('is_active', 1)->first();
-    if (!$tingkatAktif) $tingkatAktif = (object)['tingkat' => 0];
+    {
+        $tingkatAktif = TingkatPendaftaran::where('is_active', 1)->first();
+        if (!$tingkatAktif) $tingkatAktif = (object)['tingkat' => 0];
 
-    if ($request->ajax()) {
-        $tahunAktif = TahunPelajaran::where('is_active', 1)->first();
-        if (!$tahunAktif) return response()->json(['applicants' => [], 'tingkat' => $tingkatAktif->tingkat]);
+        if ($request->ajax()) {
+            $tahunAktif = TahunPelajaran::where('is_active', 1)->first();
+            if (!$tahunAktif) return response()->json(['applicants' => [], 'tingkat' => $tingkatAktif->tingkat]);
 
-        $applicants = CalonSiswa::where('tahun_id', $tahunAktif->id)
-            ->where('tingkat', $tingkatAktif->tingkat)
-            ->orderBy('created_at', 'asc')
-            ->get();
+            $applicants = CalonSiswa::where('tahun_id', $tahunAktif->id)
+                ->where('tingkat', $tingkatAktif->tingkat)
+                ->orderBy('created_at', 'asc')
+                ->get();
 
-        return response()->json([
-            'applicants' => $applicants,
-            'tingkat'    => $tingkatAktif->tingkat
-        ]);
+            return response()->json([
+                'applicants' => $applicants,
+                'tingkat'    => $tingkatAktif->tingkat
+            ]);
+        }
+
+        return view('landing.ppdb.daftarCalonSiswa', compact('tingkatAktif'));
     }
-
-
-    return view('landing.ppdb.daftarCalonSiswa', compact('tingkatAktif'));
-}
-
 
     public function formulirPendaftaran()
     {
+        // Cek lagi status buka/tutup agar lebih aman
+        $sekarang = Carbon::now();
+        $isBuka = Agenda::where('kategori', 'PPDB')
+                        ->whereDate('tanggal_mulai', '<=', $sekarang)
+                        ->whereDate('tanggal_selesai', '>=', $sekarang)
+                        ->exists();
+                        
+        if (!$isBuka) {
+            return redirect()->route('ppdb.tutup');
+        }
+
         $tahunAktif = TahunPelajaran::where('is_active', 1)->first();
         $tingkatAktif = TingkatPendaftaran::where('is_active', 1)->first();
 
@@ -76,30 +134,28 @@ class LandingPpdbController extends Controller
                 ->get()
             : collect();
 
-        
-
-            // Tentukan kelas asal sesuai tingkat
-            $kelasAsal = [];
-            switch($tingkatAktif->tingkat ?? null) {
-                case 10:
-                    // IX A - IX K
-                    for ($i = 65; $i <= 75; $i++) {
-                        $kelasAsal[] = "IX " . chr($i);
-                    }
-                    break;
-                case 7:
-                    // VI A - VI K
-                    for ($i = 65; $i <= 75; $i++) {
-                        $kelasAsal[] = "VI " . chr($i);
-                    }
-                    break;
-                case 1:
-                    // I A - I K
-                    for ($i = 65; $i <= 75; $i++) {
-                        $kelasAsal[] = chr($i);
-                    }
-                    break;
-    }
+        // Tentukan kelas asal sesuai tingkat
+        $kelasAsal = [];
+        switch($tingkatAktif->tingkat ?? null) {
+            case 10:
+                // IX A - IX K
+                for ($i = 65; $i <= 75; $i++) {
+                    $kelasAsal[] = "IX " . chr($i);
+                }
+                break;
+            case 7:
+                // VI A - VI K
+                for ($i = 65; $i <= 75; $i++) {
+                    $kelasAsal[] = "VI " . chr($i);
+                }
+                break;
+            case 1:
+                // I A - I K
+                for ($i = 65; $i <= 75; $i++) {
+                    $kelasAsal[] = chr($i);
+                }
+                break;
+        }
 
         return view('landing.ppdb.formulirPendaftaran', compact(
             'tahunAktif', 'jalurs', 'jurusans', 'syarats', 'tingkatAktif', 'kelasAsal'

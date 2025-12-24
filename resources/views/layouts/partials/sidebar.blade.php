@@ -87,409 +87,467 @@
                     </a>
                 </li>
                 {{-- <li class="menu-item {{ request()->is('admin/akademik/semester*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.akademik.semester.index') }}" class="menu-link">
-                        <div data-i18n="Semester">Semester</div>
-                    </a>
-                </li> --}}
-                <li class="menu-item {{ request()->is('admin/akademik/jurusan*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.akademik.jurusan.index') }}" class="menu-link">
-                        <div data-i18n="Jurusan">Konsentrasi Keahlian</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ request()->is('admin/akademik/mapel*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.akademik.mapel.index') }}" class="menu-link">
-                        <div data-i18n="Semester">Mapel</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ request()->is('admin/akademik/ekstrakurikuler*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.akademik.ekskul.index') }}" class="menu-link">
-                        <div data-i18n="Semester">Ekstrakulikuler</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
-
-        {{-- Menggunakan struktur V1 (Guru & Tendik terpisah) --}}
-        <li class="menu-item {{ request()->is('admin/kepegawaian*') ? 'open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bxs-user-badge"></i>
-                <div data-i18n="Kepegawaian">Kepegawaian</div>
+                <a href="{{ route('admin.akademik.semester.index') }}" class="menu-link">
+                    <div data-i18n="Semester">Semester</div>
+                </a>
+        </li> --}}
+        <li class="menu-item {{ request()->is('admin/akademik/jurusan*') ? 'active' : '' }}">
+            <a href="{{ route('admin.akademik.jurusan.index') }}" class="menu-link">
+                <div data-i18n="Jurusan">Konsentrasi Keahlian</div>
             </a>
-            <ul class="menu-sub">
-                <li class="menu-item {{ request()->routeIs('admin.kepegawaian.guru.*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.kepegawaian.guru.index') }}" class="menu-link">
-                        <div data-i18n="Data Guru">Data Guru</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ request()->routeIs('admin.kepegawaian.tendik.*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.kepegawaian.tendik.index') }}" class="menu-link">
-                        <div data-i18n="Tenaga Kependidikan">Tenaga Kependidikan</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ request()->is('admin/kepegawaian/tugas-pegawai*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.kepegawaian.tugas-pegawai.index') }}" class="menu-link">
-                        <div data-i18n="Tugas Pegawai">Tugas Pegawai</div>
-                    </a>
-                </li>
-            </ul>
         </li>
-        
-        <!-- Kesiswaan -->
-        <li class="menu-item {{ request()->is('admin/kesiswaan*') ? 'open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-user-check"></i>
-                <div data-i18n="Kesiswaan">Kesiswaan</div>
+        <li class="menu-item {{ request()->is('admin/akademik/mapel*') ? 'active' : '' }}">
+            <a href="{{ route('admin.akademik.mapel.index') }}" class="menu-link">
+                <div data-i18n="Semester">Mapel</div>
             </a>
-            
-            <ul class="menu-sub">
-                <!-- Kesiswaan (PPDB)-->
-                <li class="menu-item {{ request()->is('admin/kesiswaan/ppdb*') ? 'open' : '' }}">
-                    <a href="javascript:void(0);" class="menu-link menu-toggle">
-                        <div data-i18n="PPDB">PPDB</div>
-                    </a>
-                    <ul class="menu-sub">
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.tahun-ppdb.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.tahun-ppdb.index') }}" class="menu-link">
-                                <div data-i18n="Tahun PPDB">Tahun PPDB</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.tingkat-ppdb.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.tingkat-ppdb.index') }}" class="menu-link">
-                                <div data-i18n="Pengaturan Tingkat">Pengaturan Tingkat</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.kompetensi-ppdb.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.kompetensi-ppdb.index') }}" class="menu-link">
-                                <div data-i18n="Kompetensi Pendaftaran">Kompetensi</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.kelas-ppdb.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.kelas-ppdb.index') }}" class="menu-link">
-                                <div data-i18n="Kelas Pendaftaran">Kelas</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.quota-ppdb.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.quota-ppdb.index') }}" class="menu-link">
-                                <div data-i18n="Quota">Quota Pendaftaran</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.jalur-ppdb.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.jalur-ppdb.index') }}" class="menu-link">
-                                <div data-i18n="Jalur Pendaftaran">Jalur Pendaftaran</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.syarat-ppdb.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.syarat-ppdb.index') }}" class="menu-link">
-                                <div data-i18n="Syarat">Syarat Pendaftaran</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.formulir-ppdb.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.formulir-ppdb.index') }}" class="menu-link">
-                                <div data-i18n="Formulir">Formulir Pendaftaran</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.daftar-calon-peserta-didik.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.daftar-calon-peserta-didik.index') }}"
-                                class="menu-link">
-                                <div data-i18n="Calon Peserta Didik">Calon Peserta Didik</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.pemberian-nis.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.pemberian-nis.index') }}"
-                                class="menu-link">
-                                <div data-i18n="Calon Peserta Didik">Pemberian NIS</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.daftar-peserta-didik-baru.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.daftar-peserta-didik-baru.index') }}"
-                                class="menu-link">
-                                <div data-i18n="Calon Peserta Didik">Peserta Didik Baru</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.penempatan-kelas.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.penempatan-kelas.index') }}" class="menu-link">
-                                <div data-i18n="Penempatan Kelas">Penempatan Kelas</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.laporan-pendaftaran.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.laporan-pendaftaran.index') }}"
-                                class="menu-link">
-                                <div data-i18n="Laporan Pendaftaran">Laporan Pendaftaran</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.laporan-quota.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.kesiswaan.ppdb.laporan-quota.index') }}" class="menu-link">
-                                <div data-i18n="Laporan Quota">Laporan Quota</div>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-
-                <!-- Kesiswaan (Siswa)-->
-                <li class="menu-item {{ request()->is('admin/kesiswaan/siswa*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.kesiswaan.siswa.index') }}" class="menu-link">
-                        <div data-i18n="Data Siswa">Data Siswa</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ request()->routeIs('admin.kesiswaan.siswa.cetak_massal_index') ? 'active' : '' }}">
-                    <a href="{{ route('admin.kesiswaan.siswa.cetak_massal_index') }}" class="menu-link">
-                        <div data-i18n="Cetak Kartu Massal">Cetak Kartu Massal</div>
-                    </a>
-                </li>
-            </ul>
         </li>
+        <li class="menu-item {{ request()->is('admin/akademik/ekstrakurikuler*') ? 'active' : '' }}">
+            <a href="{{ route('admin.akademik.ekskul.index') }}" class="menu-link">
+                <div data-i18n="Semester">Ekstrakulikuler</div>
+            </a>
+        </li>
+    </ul>
+    </li>
 
-        <!-- Absensi -->
-        <li class="menu-item {{ request()->routeIs('admin.absensi.*') ? 'active open' : '' }}">
-  
-          {{-- Tombol dropdown utama "Absensi" --}}
-          <a href="javascript:void(0);" class="menu-link menu-toggle">
+    {{-- Menggunakan struktur V1 (Guru & Tendik terpisah) --}}
+    <li class="menu-item {{ request()->is('admin/kepegawaian*') ? 'open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bxs-user-badge"></i>
+            <div data-i18n="Kepegawaian">Kepegawaian</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->routeIs('admin.kepegawaian.guru.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.kepegawaian.guru.index') }}" class="menu-link">
+                    <div data-i18n="Data Guru">Data Guru</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.kepegawaian.tendik.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.kepegawaian.tendik.index') }}" class="menu-link">
+                    <div data-i18n="Tenaga Kependidikan">Tenaga Kependidikan</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->is('admin/kepegawaian/tugas-pegawai*') ? 'active' : '' }}">
+                <a href="{{ route('admin.kepegawaian.tugas-pegawai.index') }}" class="menu-link">
+                    <div data-i18n="Tugas Pegawai">Tugas Pegawai</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    <!-- Kesiswaan -->
+    <li class="menu-item {{ request()->is('admin/kesiswaan*') ? 'open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-user-check"></i>
+            <div data-i18n="Kesiswaan">Kesiswaan</div>
+        </a>
+
+        <ul class="menu-sub">
+            <!-- Kesiswaan (PPDB)-->
+            <li class="menu-item {{ request()->is('admin/kesiswaan/ppdb*') ? 'open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <div data-i18n="PPDB">PPDB</div>
+                </a>
+                <ul class="menu-sub">
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.tahun-ppdb.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.tahun-ppdb.index') }}" class="menu-link">
+                            <div data-i18n="Tahun PPDB">Tahun PPDB</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.tingkat-ppdb.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.tingkat-ppdb.index') }}" class="menu-link">
+                            <div data-i18n="Pengaturan Tingkat">Pengaturan Tingkat</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.kompetensi-ppdb.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.kompetensi-ppdb.index') }}" class="menu-link">
+                            <div data-i18n="Kompetensi Pendaftaran">Kompetensi</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.kelas-ppdb.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.kelas-ppdb.index') }}" class="menu-link">
+                            <div data-i18n="Kelas Pendaftaran">Kelas</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.quota-ppdb.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.quota-ppdb.index') }}" class="menu-link">
+                            <div data-i18n="Quota">Quota Pendaftaran</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.jalur-ppdb.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.jalur-ppdb.index') }}" class="menu-link">
+                            <div data-i18n="Jalur Pendaftaran">Jalur Pendaftaran</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.syarat-ppdb.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.syarat-ppdb.index') }}" class="menu-link">
+                            <div data-i18n="Syarat">Syarat Pendaftaran</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.formulir-ppdb.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.formulir-ppdb.index') }}" class="menu-link">
+                            <div data-i18n="Formulir">Formulir Pendaftaran</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.daftar-calon-peserta-didik.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.daftar-calon-peserta-didik.index') }}"
+                            class="menu-link">
+                            <div data-i18n="Calon Peserta Didik">Calon Peserta Didik</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.pemberian-nis.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.pemberian-nis.index') }}" class="menu-link">
+                            <div data-i18n="Calon Peserta Didik">Pemberian NIS</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.daftar-peserta-didik-baru.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.daftar-peserta-didik-baru.index') }}" class="menu-link">
+                            <div data-i18n="Calon Peserta Didik">Peserta Didik Baru</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.penempatan-kelas.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.penempatan-kelas.index') }}" class="menu-link">
+                            <div data-i18n="Penempatan Kelas">Penempatan Kelas</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.laporan-pendaftaran.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.laporan-pendaftaran.index') }}" class="menu-link">
+                            <div data-i18n="Laporan Pendaftaran">Laporan Pendaftaran</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.kesiswaan.ppdb.laporan-quota.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.kesiswaan.ppdb.laporan-quota.index') }}" class="menu-link">
+                            <div data-i18n="Laporan Quota">Laporan Quota</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Kesiswaan (Siswa)-->
+            <li class="menu-item {{ request()->is('admin/kesiswaan/siswa*') ? 'active' : '' }}">
+                <a href="{{ route('admin.kesiswaan.siswa.index') }}" class="menu-link">
+                    <div data-i18n="Data Siswa">Data Siswa</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.kesiswaan.siswa.cetak_massal_index') ? 'active' : '' }}">
+                <a href="{{ route('admin.kesiswaan.siswa.cetak_massal_index') }}" class="menu-link">
+                    <div data-i18n="Cetak Kartu Massal">Cetak Kartu Massal</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    <!-- Absensi -->
+    <li class="menu-item {{ request()->routeIs('admin.absensi.*') ? 'active open' : '' }}">
+
+        {{-- Tombol dropdown utama "Absensi" --}}
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
             <i class="menu-icon tf-icons bx bxs-calendar-check"></i>
             <div data-i18n="Absensi">Absensi</div>
-          </a>
-      
-          {{-- Ini adalah sub-menu di bawah "Absensi" --}}
-          <ul class="menu-sub">
-        
+        </a>
+
+        {{-- Ini adalah sub-menu di bawah "Absensi" --}}
+        <ul class="menu-sub">
+
             {{-- 1. GRUP SISWA --}}
             {{-- Grup ini 'open' jika route 'siswa.*' ATAU 'mapel.*' sedang aktif --}}
-            <li class="menu-item {{ (request()->routeIs('admin.absensi.siswa.*') || request()->routeIs('admin.absensi.mapel.*')) ? 'active open' : '' }}">
-            
-              {{-- Tombol dropdown "Siswa" --}}
-              <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bxs-user-check"></i>
-                <div data-i18n="Siswa">Siswa</div>
-              </a>
-          
-              {{-- Ini adalah link-link di bawah "Siswa" --}}
-              <ul class="menu-sub">
+            <li
+                class="menu-item {{ (request()->routeIs('admin.absensi.siswa.*') || request()->routeIs('admin.absensi.mapel.*')) ? 'active open' : '' }}">
 
-                {{-- Link ke Absensi Harian (Manual) --}}
-                <li class="menu-item {{ request()->routeIs('admin.absensi.siswa.index') ? 'active' : '' }}">
-                  <a href="{{ route('admin.absensi.siswa.index') }}" class="menu-link">
-                    <div data-i18n="Absensi Harian">Absensi Harian</div>
-                  </a>
-                </li>
-            
-                {{-- Link ke Absensi Mapel (Manual) --}}
-                <li class="menu-item {{ request()->routeIs('admin.absensi.mapel.index') ? 'active' : '' }}">
-                  <a href="{{ route('admin.absensi.mapel.index') }}" class="menu-link">
-                    <div data-i18n="Absensi Mapel">Absensi Mapel</div>
-                  </a>
-                </li>
-            
-                {{-- Link ke KiosK Scanner Siswa --}}
-                <li class="menu-item {{ request()->routeIs('admin.absensi.siswa.show_scanner') ? 'active' : '' }}">
-                  {{-- target="_blank" membuka di tab baru, bagus untuk KiosK --}}
-                  <a href="{{ route('admin.absensi.siswa.show_scanner') }}" class="menu-link" target="_blank">
-                    <div data-i18n="KiosK Scanner">KiosK Scanner</div>
-                  </a>
-                </li>
-            
-              </ul>
+                {{-- Tombol dropdown "Siswa" --}}
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bxs-user-check"></i>
+                    <div data-i18n="Siswa">Siswa</div>
+                </a>
+
+                {{-- Ini adalah link-link di bawah "Siswa" --}}
+                <ul class="menu-sub">
+
+                    {{-- Link ke Absensi Harian (Manual) --}}
+                    <li class="menu-item {{ request()->routeIs('admin.absensi.siswa.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.absensi.siswa.index') }}" class="menu-link">
+                            <div data-i18n="Absensi Harian">Absensi Harian</div>
+                        </a>
+                    </li>
+
+                    {{-- Link ke Absensi Mapel (Manual) --}}
+                    <li class="menu-item {{ request()->routeIs('admin.absensi.mapel.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.absensi.mapel.index') }}" class="menu-link">
+                            <div data-i18n="Absensi Mapel">Absensi Mapel</div>
+                        </a>
+                    </li>
+
+                    {{-- Link ke KiosK Scanner Siswa --}}
+                    <li class="menu-item {{ request()->routeIs('admin.absensi.siswa.show_scanner') ? 'active' : '' }}">
+                        {{-- target="_blank" membuka di tab baru, bagus untuk KiosK --}}
+                        <a href="{{ route('admin.absensi.siswa.show_scanner') }}" class="menu-link" target="_blank">
+                            <div data-i18n="KiosK Scanner">KiosK Scanner</div>
+                        </a>
+                    </li>
+
+                </ul>
             </li>
-        
+
             {{-- 2. GRUP GURU & GTK --}}
             {{-- Grup ini 'open' jika route 'gtk.*' sedang aktif --}}
             <li class="menu-item {{ request()->routeIs('admin.absensi.gtk.*') ? 'active open' : '' }}">
-            
-              {{-- Tombol dropdown "Guru & GTK" --}}
-              <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bxs-user-badge"></i>
-                <div data-i18n="Guru & GTK">Guru & GTK</div>
-              </a>
-          
-              {{-- Ini adalah link-link di bawah "Guru & GTK" --}}
-              <ul class="menu-sub">
-            
-                <li class="menu-item {{ request()->routeIs('admin.absensi.gtk.index') ? 'active' : '' }}">
-                  <a href="{{ route('admin.absensi.gtk.index') }}" class="menu-link">
-                    <div data-i18n="Absensi Manual">Absensi Manual</div>
-                  </a>
-                </li>
 
-                {{-- [LINK BARU] Laporan Absensi GTK --}}
-                <li class="menu-item {{ request()->routeIs('admin.absensi.gtk.laporan') ? 'active' : '' }}">
-                  <a href="{{ route('admin.absensi.gtk.laporan') }}" class="menu-link">
-                    <div data-i18n="Laporan Absensi">Laporan Absensi</div>
-                  </a>
-                </li>
+                {{-- Tombol dropdown "Guru & GTK" --}}
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bxs-user-badge"></i>
+                    <div data-i18n="Guru & GTK">Guru & GTK</div>
+                </a>
 
-                {{-- Link ke KiosK Scanner GTK (YANG BARU KITA BUAT) --}}
-                <li class="menu-item {{ request()->routeIs('admin.absensi.gtk.scanner') ? 'active' : '' }}">
-                  <a href="{{ route('admin.absensi.gtk.scanner') }}" class="menu-link" target="_blank">
-                    <div data-i18n="KiosK Scanner">KiosK Scanner</div>
-                  </a>
-                </li>
-            
-              </ul>
+                {{-- Ini adalah link-link di bawah "Guru & GTK" --}}
+                <ul class="menu-sub">
+
+                    <li class="menu-item {{ request()->routeIs('admin.absensi.gtk.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.absensi.gtk.index') }}" class="menu-link">
+                            <div data-i18n="Absensi Manual">Absensi Manual</div>
+                        </a>
+                    </li>
+
+                    {{-- [LINK BARU] Laporan Absensi GTK --}}
+                    <li class="menu-item {{ request()->routeIs('admin.absensi.gtk.laporan') ? 'active' : '' }}">
+                        <a href="{{ route('admin.absensi.gtk.laporan') }}" class="menu-link">
+                            <div data-i18n="Laporan Absensi">Laporan Absensi</div>
+                        </a>
+                    </li>
+
+                    {{-- Link ke KiosK Scanner GTK (YANG BARU KITA BUAT) --}}
+                    <li class="menu-item {{ request()->routeIs('admin.absensi.gtk.scanner') ? 'active' : '' }}">
+                        <a href="{{ route('admin.absensi.gtk.scanner') }}" class="menu-link" target="_blank">
+                            <div data-i18n="KiosK Scanner">KiosK Scanner</div>
+                        </a>
+                    </li>
+
+                </ul>
             </li>
-        
-          </ul>
-        </li>
 
-        {{-- Pengaturan Laporan --}}
-        <li class="menu-item {{ request()->is('admin/laporan*') ? 'open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bxs-report"></i>
-                <div data-i18n="Laporan">Laporan</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item {{ request()->is('admin/laporan/absensi/dashboard') ? 'active' : '' }}">
-                    <a href="{{ route('admin.laporan.absensi.dashboard') }}" class="menu-link">
-                        <div data-i18n="Dashboard Absensi">Dashboard Absensi</div>
-                    </a>
-                </li>
-            
-                <li class="menu-item {{ request()->is('admin/laporan/absensi') ? 'active' : '' }}">
-                    <a href="{{ route('admin.laporan.absensi.index') }}" class="menu-link">
-                        <div data-i18n="Laporan Absensi">Laporan Absensi</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ request()->is('admin/laporan/absensi/bulanan') ? 'active' : '' }}">
-                    <a href="{{ route('admin.laporan.absensi.bulanan') }}" class="menu-link">
-                        <div data-i18n="Laporan Absensi">Laporan Absensi Bulanan</div>
-                    </a>
-                </li>
-            
-                <!-- --- TAMBAHKAN ITEM MENU BARU DI SINI --- -->
-                <li class="menu-item {{ request()->routeIs('admin.laporan.absensi.tanpa_pulang') ? 'active' : '' }}">
-                    <a href="{{ route('admin.laporan.absensi.tanpa_pulang') }}" class="menu-link">
-                        <div data-i18n="Tanpa Absen Pulang">Tanpa Absen Pulang</div>
-                    </a>
-                </li>
-                <!-- --- AKHIR DARI ITEM MENU BARU --- -->
-            
-            </ul>
-        </li>
+        </ul>
+    </li>
 
-        <li class="menu-item {{ request()->is('admin/indisipliner*') ? 'open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-shield-quarter"></i>
-                <div data-i18n="Indisipliner">Indisipliner</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item {{ request()->is('admin/indisipliner/guru*') ? 'open' : '' }}">
-                    <a href="javascript:void(0);" class="menu-link menu-toggle">
-                        <div data-i18n="Guru">Guru</div>
-                    </a>
-                    <ul class="menu-sub">
-                        {{-- 🧩 Pengaturan Indisipliner Guru --}}
-                        <li
-                            class="menu-item {{ request()->is('admin/indisipliner-guru/pengaturan*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.indisipliner.guru.pengaturan.index') }}" class="menu-link">
-                                <div data-i18n="Pengaturan">Pengaturan</div>
-                            </a>
-                        </li>
-                        <li class="menu-item {{ request()->is('admin/indisipliner-guru/daftar*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.indisipliner.guru.daftar.index') }}" class="menu-link">
-                                <div data-i18n="Daftar Indisipliner">Daftar Indisipliner</div>
-                            </a>
-                        </li>
+    {{-- Pengaturan Laporan --}}
+    <li class="menu-item {{ request()->is('admin/laporan*') ? 'open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bxs-report"></i>
+            <div data-i18n="Laporan">Laporan</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->is('admin/laporan/absensi/dashboard') ? 'active' : '' }}">
+                <a href="{{ route('admin.laporan.absensi.dashboard') }}" class="menu-link">
+                    <div data-i18n="Dashboard Absensi">Dashboard Absensi</div>
+                </a>
+            </li>
 
+            <li class="menu-item {{ request()->is('admin/laporan/absensi') ? 'active' : '' }}">
+                <a href="{{ route('admin.laporan.absensi.index') }}" class="menu-link">
+                    <div data-i18n="Laporan Absensi">Laporan Absensi</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->is('admin/laporan/absensi/bulanan') ? 'active' : '' }}">
+                <a href="{{ route('admin.laporan.absensi.bulanan') }}" class="menu-link">
+                    <div data-i18n="Laporan Absensi">Laporan Absensi Bulanan</div>
+                </a>
+            </li>
 
-                        <li
-                            class="menu-item {{ request()->is('admin/indisipliner-guru/rekapitulasi*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.indisipliner.guru.rekapitulasi.index') }}" class="menu-link">
-                                <div data-i18n="Rekapitulasi">Rekapitulasi</div>
-                            </a>
-                        </li>
-                    </ul>
+            <!-- --- TAMBAHKAN ITEM MENU BARU DI SINI --- -->
+            <li class="menu-item {{ request()->routeIs('admin.laporan.absensi.tanpa_pulang') ? 'active' : '' }}">
+                <a href="{{ route('admin.laporan.absensi.tanpa_pulang') }}" class="menu-link">
+                    <div data-i18n="Tanpa Absen Pulang">Tanpa Absen Pulang</div>
+                </a>
+            </li>
+            <!-- --- AKHIR DARI ITEM MENU BARU --- -->
+
+        </ul>
+    </li>
+
+    <li class="menu-item {{ request()->is('admin/indisipliner*') ? 'open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-shield-quarter"></i>
+            <div data-i18n="Indisipliner">Indisipliner</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->is('admin/indisipliner/guru*') ? 'open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <div data-i18n="Guru">Guru</div>
+                </a>
+                <ul class="menu-sub">
+                    {{-- 🧩 Pengaturan Indisipliner Guru --}}
+                    <li class="menu-item {{ request()->is('admin/indisipliner-guru/pengaturan*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.indisipliner.guru.pengaturan.index') }}" class="menu-link">
+                            <div data-i18n="Pengaturan">Pengaturan</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ request()->is('admin/indisipliner-guru/daftar*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.indisipliner.guru.daftar.index') }}" class="menu-link">
+                            <div data-i18n="Daftar Indisipliner">Daftar Indisipliner</div>
+                        </a>
+                    </li>
 
 
-                </li>
-                {{-- Menu Indisipliner Siswa --}}
-                <li class="menu-item {{ request()->is('admin/indisipliner-siswa*') ? 'open' : '' }}">
-                    <a href="javascript:void(0);" class="menu-link menu-toggle">
-                        <div data-i18n="Siswa">Siswa</div>
-                    </a>
-                    <ul class="menu-sub">
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.indisipliner.siswa.pengaturan.index') ? 'active' : '' }}">
-                            <a href="{{ route('admin.indisipliner.siswa.pengaturan.index') }}" class="menu-link">
-                                <div data-i18n="Pengaturan">Pengaturan</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.indisipliner.siswa.kiosk.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.indisipliner.siswa.kiosk.index') }}"
-                                class="menu-link">
-                                {{-- Anda bisa tambahkan ikon jika mau, contoh: --}}
-                                {{-- <i class="menu-icon tf-icons bx bx-qr-scan"></i> --}}
-                                <div data-i18n="Kios Pelanggaran">Kios Pelanggaran</div>
-                                </a>
-                            </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.indisipliner.siswa.daftar.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.indisipliner.siswa.daftar.index') }}" class="menu-link">
-                                <div data-i18n="Daftar Indisipliner">Daftar Indisipliner</div>
-                            </a>
-                        </li>
-                        <li
-                            class="menu-item {{ request()->routeIs('admin.indisipliner.siswa.rekapitulasi.*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.indisipliner.siswa.rekapitulasi.index') }}" class="menu-link">
-                                <div data-i18n="Rekapitulasi">Rekapitulasi</div>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </li>
+                    <li class="menu-item {{ request()->is('admin/indisipliner-guru/rekapitulasi*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.indisipliner.guru.rekapitulasi.index') }}" class="menu-link">
+                            <div data-i18n="Rekapitulasi">Rekapitulasi</div>
+                        </a>
+                    </li>
+                </ul>
 
-        {{-- Pengaturan Landing --}}
-        <li class="menu-header small text-uppercase"><span class="menu-header-text">Manajemen Landing</span></li>
-        <li class="menu-item {{ request()->is('admin/akademik*') ? 'open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bxs-book-content"></i>
-                <div data-i18n="Akademik">Landing Page</div>
-            </a>
-            <ul class="menu-sub">   
-                <li
-                    class="menu-item {{ request()->routeIs('admin.ppdb.landing') ? 'active' : '' }}">
-                    <a href="{{ route('admin.ppdb.landing.index') }}" class="menu-link">
-                        <div data-i18n="Tahun PPDB">Landing PPDB</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
-        {{-- End Pengaturan Landing --}}
-        
-        <!-- PENGATURAN SISTEM (DI BAWAH SENDIRI) -->
-        <li class="menu-header small text-uppercase"><span class="menu-header-text">Pengaturan Sistem</span></li>
-        <!-- Pengaturan Absensi (Submenu Baru) -->
-        <li class="menu-item {{ request()->is('admin/pengaturan/absensi*') || request()->is('admin/pengaturan/hari-libur*') ? 'open' : '' }}">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-time"></i>
-                <div data-i18n="Pengaturan Absensi">Pengaturan Absensi</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item {{ request()->is('admin/pengaturan/absensi*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.pengaturan.absensi.edit') }}" class="menu-link">
-                        <div data-i18n="Jam & Aturan">Jam & Aturan</div>
-                    </a>
-                </li>
-                <li class="menu-item {{ request()->is('admin/pengaturan/hari-libur*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.pengaturan.hari-libur.index') }}" class="menu-link">
-                        <div data-i18n="Manajemen Hari Libur">Manajemen Hari Libur</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
-        {{-- END PENGATURAN SISTEM --}}
+
+            </li>
+            {{-- Menu Indisipliner Siswa --}}
+            <li class="menu-item {{ request()->is('admin/indisipliner-siswa*') ? 'open' : '' }}">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <div data-i18n="Siswa">Siswa</div>
+                </a>
+                <ul class="menu-sub">
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.indisipliner.siswa.pengaturan.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.indisipliner.siswa.pengaturan.index') }}" class="menu-link">
+                            <div data-i18n="Pengaturan">Pengaturan</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ request()->routeIs('admin.indisipliner.siswa.kiosk.*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.indisipliner.siswa.kiosk.index') }}" class="menu-link">
+                            {{-- Anda bisa tambahkan ikon jika mau, contoh: --}}
+                            {{-- <i class="menu-icon tf-icons bx bx-qr-scan"></i> --}}
+                            <div data-i18n="Kios Pelanggaran">Kios Pelanggaran</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {{ request()->routeIs('admin.indisipliner.siswa.daftar.*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.indisipliner.siswa.daftar.index') }}" class="menu-link">
+                            <div data-i18n="Daftar Indisipliner">Daftar Indisipliner</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {{ request()->routeIs('admin.indisipliner.siswa.rekapitulasi.*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.indisipliner.siswa.rekapitulasi.index') }}" class="menu-link">
+                            <div data-i18n="Rekapitulasi">Rekapitulasi</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+
+    {{-- Pengaturan Landing --}}
+    <li class="menu-header small text-uppercase"><span class="menu-header-text">Manajemen Landing</span></li>
+
+    <li class="menu-item {{ request()->routeIs('admin.ppdb.landing.index') ? 'active' : '' }}">
+        <a href="{{ route('admin.ppdb.landing.index') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bxs-book-content"></i>
+            <div>Landing PPDB</div>
+        </a>
+    </li>
+
+    <li class="menu-item {{ request()->is('admin/landing*') ? 'active open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-globe"></i>
+            <div>Landing Web</div>
+        </a>
+
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->routeIs('admin.landing.slider.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.slider.index') }}" class="menu-link">
+                    <div>Slider Utama</div>
+                </a>
+            </li>
+
+            <!-- <li class="menu-item {{ request()->routeIs('admin.pengaturan.sekolah.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.pengaturan.sekolah.index') }}" class="menu-link">
+                    <div>Identitas & Profil</div>
+                </a>
+            </li> -->
+            <li class="menu-item {{ request()->routeIs('admin.landing.sambutan.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.sambutan.index') }}" class="menu-link">
+                    <div>Sambutan Kepsek</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.landing.fasilitas.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.fasilitas.index') }}" class="menu-link">
+                    <div>Fasilitas Sekolah</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.landing.jurusan.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.jurusan.index') }}" class="menu-link">
+                    <div>Kompetensi Keahlian</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.landing.berita.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.berita.index') }}" class="menu-link">
+                    <div>Berita & Artikel</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.landing.prestasi.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.prestasi.index') }}" class="menu-link">
+                    <div>Prestasi Sekolah</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.landing.galeri.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.galeri.index') }}" class="menu-link">
+                    <div>Galeri Kegiatan</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.landing.mitra.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.mitra.index') }}" class="menu-link">
+                    <div>Mitra Industri</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.landing.testimoni.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.testimoni.index') }}" class="menu-link">
+                    <div>Testimoni</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.landing.ekstrakurikuler.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.ekstrakurikuler.index') }}" class="menu-link">
+                    <div>Ekstrakurikuler</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('admin.landing.agenda.index') ? 'active' : '' }}">
+                <a href="{{ route('admin.landing.agenda.index') }}" class="menu-link">
+                    <div>Agenda Sekolah</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+    {{-- End Pengaturan Landing --}}
+
+    <!-- PENGATURAN SISTEM (DI BAWAH SENDIRI) -->
+    <li class="menu-header small text-uppercase"><span class="menu-header-text">Pengaturan Sistem</span></li>
+    <!-- Pengaturan Absensi (Submenu Baru) -->
+    <li
+        class="menu-item {{ request()->is('admin/pengaturan/absensi*') || request()->is('admin/pengaturan/hari-libur*') ? 'open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-time"></i>
+            <div data-i18n="Pengaturan Absensi">Pengaturan Absensi</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->is('admin/pengaturan/absensi*') ? 'active' : '' }}">
+                <a href="{{ route('admin.pengaturan.absensi.edit') }}" class="menu-link">
+                    <div data-i18n="Jam & Aturan">Jam & Aturan</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->is('admin/pengaturan/hari-libur*') ? 'active' : '' }}">
+                <a href="{{ route('admin.pengaturan.hari-libur.index') }}" class="menu-link">
+                    <div data-i18n="Manajemen Hari Libur">Manajemen Hari Libur</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+    {{-- END PENGATURAN SISTEM --}}
     </ul>
 
 </aside>
